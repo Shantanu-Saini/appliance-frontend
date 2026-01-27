@@ -15,7 +15,6 @@ import {
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useDropzone } from 'react-dropzone';
-import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
 const ComplaintForm = () => {
@@ -29,7 +28,6 @@ const ComplaintForm = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const { user } = useAuth();
   const navigate = useNavigate();
 
   const appliances = [
@@ -76,7 +74,7 @@ const ComplaintForm = () => {
         formDataToSend.append('images', image);
       });
 
-      const response = await api.post('/complaints', formDataToSend, {
+      await api.post('/complaints', formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

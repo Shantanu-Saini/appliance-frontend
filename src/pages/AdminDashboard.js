@@ -20,13 +20,11 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  TextField,
   FormControl,
   InputLabel,
   Select,
   MenuItem
 } from '@mui/material';
-import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
 const AdminDashboard = () => {
@@ -43,8 +41,6 @@ const AdminDashboard = () => {
   const [selectedComplaint, setSelectedComplaint] = useState(null);
   const [assignmentDialog, setAssignmentDialog] = useState(false);
   const [selectedTechnician, setSelectedTechnician] = useState('');
-
-  const { user } = useAuth();
 
   useEffect(() => {
     fetchStats();
